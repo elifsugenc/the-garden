@@ -1,0 +1,43 @@
+:root { --kagit: #fbf4e8; --murekkep: #3f2818; --yesil: #2f7a3a; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { background: #8a5a40; color: var(--kagit); font: 400 17px/1.45 "Brother 1816 Printed", "DM Sans", sans-serif; user-select: none; -webkit-user-select: none; }
+canvas { position: fixed; left: 0; top: 0; width: 100%; height: 100%; }
+#ust { pointer-events: none; }
+#camur { touch-action: none; cursor: crosshair; }
+#camur.gez { cursor: grab; }
+
+/* Toprağın üstünde okunsun diye yazıların altında kağıt var. */
+h1, nav button, #ipucu, #nedir, #yeni, #basla, #etiket { background: var(--kagit); color: var(--murekkep); }
+h1 { position: fixed; left: 20px; top: 18px; padding: 4px 12px; font-size: 17px; font-weight: 500; }
+nav { position: fixed; right: 20px; top: 18px; display: flex; gap: 6px; }
+button { font: inherit; border: 0; cursor: pointer; }
+nav button { min-height: 34px; padding: 4px 12px; }
+#sesKutu { display: flex; align-items: center; background: var(--kagit); padding-right: 12px; }
+#duzey { width: 96px; height: 34px; margin: 0; accent-color: var(--murekkep); cursor: pointer; }
+button:hover { text-decoration: underline; text-underline-offset: 4px; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--yesil); outline-offset: 2px; }
+
+#alt { position: fixed; left: 0; right: 0; bottom: 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 16px; pointer-events: none; }
+#ipucu { padding: 8px 18px; font-size: 19px; text-align: center; transition: opacity .7s; }
+#ipucu.bos { opacity: 0; }
+#yeni, #basla { min-height: 44px; padding: 8px 22px; pointer-events: auto; background: var(--murekkep); color: var(--kagit); }
+
+#elYazisi { position: fixed; pointer-events: none; opacity: 0; transition: opacity 2.2s; }
+#elYazisi.acik { opacity: 1; }
+#etiket { position: fixed; padding: 3px 10px; font-size: 15px; pointer-events: none; transform: translate(-50%, -100%); white-space: nowrap; }
+
+#nedir { position: fixed; right: 20px; top: 62px; width: min(380px, calc(100vw - 40px)); padding: 18px 20px; max-height: calc(100dvh - 82px); overflow: auto; }
+#nedir h2 { font-size: inherit; font-weight: 500; margin: 0 0 4px; }
+#nedir p + p, #nedir p + h2 { margin-top: 12px; }
+#nedir ul { list-style: none; margin: 0; padding: 0; }
+#nedir a { color: var(--yesil); }
+[hidden] { display: none !important; }
+
+@media (max-width: 600px) {
+  h1 { left: 10px; top: 10px; } nav { right: 10px; top: 10px; gap: 4px; } h1, nav button { font-size: 15px; padding: 4px 8px; } #nedir { right: 20px; top: 54px; } #sesKutu { position: fixed; left: 10px; top: 46px; padding-right: 10px; }
+  #ipucu { font-size: 17px; } #alt { bottom: 18px; }
+}
+
+.manzara h1, .manzara nav, .manzara #alt { display: none; }
+.manzara canvas { pointer-events: none; }

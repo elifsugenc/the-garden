@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Garden</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <canvas id="camur"></canvas>
+  <canvas id="ust"></canvas>
+  <img id="elYazisi" src="let-it-go.png" alt="let it go">
+
+  <h1>The Garden</h1>
+  <nav>
+    <span id="sesKutu"><button id="ses" type="button"></button><input id="duzey" type="range" min="0" max="100" step="5"></span>
+    <button id="nedirDugme" type="button" aria-expanded="false" aria-controls="nedir"></button>
+  </nav>
+  <p id="etiket" hidden></p>
+  <div id="alt">
+    <p id="ipucu" aria-live="polite"></p>
+    <button id="basla" type="button" hidden></button>
+    <button id="yeni" type="button" hidden></button>
+  </div>
+  <section id="nedir" hidden></section>
+
+  <script src="veri.js"></script>
+  <script src="camur.js"></script>
+  <script src="bitki.js"></script>
+  <script src="bahce.js"></script>
+  <script src="ortak.js"></script>
+  <script src="ses.js"></script>
+  <script src="ana.js"></script>
+  <script src="kayit/ruzgar.js" async></script>
+  <script src="kayit/camur.js" async></script>
+  <script src="kayit/catlak.js" async></script>
+  <script src="kayit/dusme.js" async></script>
+  <script src="kayit/yagmur.js" async></script>
+  <script src="kayit/muzik.js" async></script>
+</body>
+</html>

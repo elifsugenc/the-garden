@@ -1,0 +1,25 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The Earthen ortak bahçesi: herkes okur, herkes sıradaki bitkiyi ekler, kimse değiştiremez ve silemez.
+    match /earthen-bahce/{id} {
+      function bsayi(v, a, b) { return v is number && v >= a && v <= b; }
+      function btam(v, a, b) { return v is int && v >= a && v <= b; }
+      function onceki(n) { return /databases/$(database)/documents/earthen-bahce/$(string(n - 1)); }
+      // Sıra atlanamıyor ve iki bitki arasında en az 5 saniye var. Böylece kimse bahçeyi bir anda dolduramıyor.
+      function sira(d) {
+        return btam(d.n, 0, 5000) && id == string(d.n)
+          && (d.n == 0 || (exists(onceki(d.n)) && request.time > get(onceki(d.n)).data.z + duration.value(5, 's')));
+      }
+      function tohum(d) {
+        return btam(d.yaprak, 6, 19) && bsayi(d.uzun, 0.2, 0.5) && bsayi(d.en, 0.01, 0.06) && bsayi(d.kivrim, -1, 1)
+          && btam(d.gul, 0, 7) && bsayi(d.calki, 0, 1) && bsayi(d.renk, 0, 1) && btam(d.kod, 0, 1000000);
+      }
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['n', 'yaprak', 'uzun', 'en', 'kivrim', 'gul', 'calki', 'renk', 'kod', 'z'])
+        && request.resource.data.z == request.time && sira(request.resource.data) && tohum(request.resource.data);
+      allow update, delete: if false;
+    }
+  }
+}
